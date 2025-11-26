@@ -1,0 +1,1061 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-lato;
+  }
+}
+ 
+
+@layer base {
+  :root {
+    --background: #fdfeff; /* Converted from 220 33% 98% */
+    --foreground: #2b3546; /* Converted from 222 47% 21% */
+    --card: #ffffff; /* Converted from 0 0% 100% */
+    --card-foreground: #2b3546; /* Converted from 222 47% 21% */
+    --popover: #ffffff; /* Converted from 0 0% 100% */
+    --popover-foreground: #2b3546; /* Converted from 222 47% 21% */
+    --primary: #0f172a; /* Converted from 217 61% 21% */
+    --primary-foreground: #f1f5f9; /* Converted from 210 40% 98% */
+    --secondary: #192338; /* Converted from 217 60% 26% */
+    --secondary-foreground: #f1f5f9; /* Converted from 210 40% 98% */
+    --muted: #e2e8f0; /* Converted from 210 40% 96.1% */
+    --muted-foreground: #6b7280; /* Converted from 215.4 16.3% 46.9% */
+    --accent: #62b2ff; /* Converted from 219 98% 76% */
+    --accent-foreground: #1b2530; /* Converted from 222.2 47.4% 11.2% */
+    --destructive: #e53935; /* Converted from 0 84.2% 60.2% */
+    --destructive-foreground: #f1f5f9; /* Converted from 210 40% 98% */
+    --border: #e0e6ed; /* Converted from 220 33% 93% */
+    --input: #e0e6ed; /* Converted from 220 33% 93% */
+    --ring: #0f172a; /* Converted from 217 61% 21% */
+    --radius: 0.75rem;
+    --bg-gradient: linear-gradient(to right, #042F6B, #053985);
+    --bg-switch-checked:#0f172a;
+    --bg-switch-unchecked:#e0e6ed;
+    --bg-switch-round: #f7f9fc;
+    --gradient-button: linear-gradient(to right, #86A2FD, #053985);
+    --cell-hover:#e7e9f0;
+}
+
+/* 🌙 Dark Theme - Ultra Minimal & Sleek */
+.dark {
+  --background: #121212;
+  --foreground: #e4e4e4;
+  --card: #1e1e1e;
+  --card-foreground: #ffffff;
+  --popover: #232323;
+  --popover-foreground: #f5f5f5;
+  --primary: #5b7bb0;
+  --primary-foreground: #ffffff;
+  --secondary: #b4975b;
+  --secondary-foreground: #1e1e1e;
+  --muted: #3a3a3a;
+  --muted-foreground: #b8b8b8;
+  --accent: #6a56b8;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --border: #292929;
+  --input: #2e2e2e;
+  --ring: #5b7bb0;
+  --bg-gradient: linear-gradient(to right, #5b7bb0, #6a56b8);
+  --bg-switch-checked: #5b7bb0;
+  --bg-switch-unchecked: #2e2e2e;
+  --bg-switch-round: #121212;
+  --gradient-button: linear-gradient(to right, #5b7bb0, #6a56b8);
+}}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/80 dark:bg-white/10 backdrop-blur-lg border border-white/20 shadow-lg;
+  }
+  
+  .highlight-button {
+    background: var(--gradient-button);
+    @apply text-white font-semibold shadow-lg transition-all duration-300 transform;
+  }
+  
+  .highlight-button:hover {
+    background: var(--primary) !important;
+    @apply hover:text-white hover:shadow-xl hover:-translate-y-0.5;
+  }
+
+  .cancel-button {
+    @apply bg-secondary text-secondary-foreground font-medium shadow-sm  transition-all duration-300;
+  }
+  .cancel-button :hover {
+    @apply hover:bg-destructive hover:text-primary-foreground font-medium shadow-sm hover:shadow transition-all duration-300;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+/* ... keep existing code */
+
+.or-spacer-vertical.right .mask:before {
+  content: "";
+  display: block;
+  margin-left: 20px;
+  width: 20px;
+  height: 100%;
+  border-radius: 12px / 10px;
+  box-shadow: 0 0 3px rgb(201, 199, 199);
+}
+
+
+.update-card {
+  @apply bg-white rounded-xl shadow-md transition-transform duration-300 hover:shadow-lg;
+}
+
+.voice-player {
+  @apply mt-4;
+}
+
+.image-preview {
+  @apply grid grid-cols-2 md:grid-cols-3 gap-4 mt-4;
+}
+
+.image-preview img {
+  @apply rounded-lg object-cover w-full h-48;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Audio Player Styles */
+.audio-progress {
+  @apply h-1 bg-blue-300/50 rounded-full overflow-hidden;
+}
+
+.audio-progress-bar {
+  @apply h-full bg-white rounded-full transition-all duration-100;
+}
+
+.audio-waveform {
+  @apply flex space-x-0.5;
+}
+
+.audio-waveform-bar {
+  @apply bg-white/70 rounded-full transition-all duration-100;
+}
+
+@layer components {
+  .AudioRecorder {
+    @apply bg-blue-600 text-white p-4 rounded-lg;
+  }
+
+  .AudioRecorder button {
+    @apply bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded;
+  }
+}
+
+/* Custom thin light gray scrollbar */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 3px; /* Very thin scrollbar */
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: #f5f5f5; /* Light gray track */
+  border-radius: 10px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #cfcfcf; /* Light gray thumb */
+  border-radius: 10px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #b5b5b5; /* Slightly darker gray on hover */
+}
+
+/* Firefox scrollbar styles */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cfcfcf #f5f5f5;
+}
+
+/* Hide scrollbar by default */
+.hover-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  background: transparent;
+}
+
+/* Show scrollbar on hover */
+.hover-scrollbar:hover::-webkit-scrollbar {
+  width: 6px; /* Wider on hover */
+  height: 6px;
+}
+
+/* Track */
+.hover-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+/* Thumb (The moving part) */
+.hover-scrollbar::-webkit-scrollbar-thumb {
+  background: #e4e3e3;
+  border-radius: 10px;
+  transition: background 4s ease-in-out, width 4s ease-in-out;
+}
+
+/* Make scrollbar more visible when hovering */
+.hover-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: #ebebeb;
+}
+
+
+
+.AudioRecorderClass {
+  color: white !important;
+}
+
+.AudioRecorderStartSaveClass {
+  color: white !important;
+}
+
+.AudioRecorderPauseResumeClass {
+  color: white !important;
+}
+
+.AudioRecorderStatusClass {
+  color: white !important;
+}
+
+.AudioRecorderDiscardClass {
+  color: white !important;
+}
+
+.AudioRecorderTimerClass {
+  color: white !important;
+}
+
+
+
+
+/* 🎨 Pastel Pink - Subtle & Elegant */
+[data-theme="Pastel Pink"] {
+  --popover: #fdfcfc;
+  --popover-foreground: #2e2e2e;
+  --primary: #d67b8f;
+  --primary-foreground: #ffffff;
+  --secondary: #eac1c8;
+  --secondary-foreground: #2e2e2e;
+  --accent: #c96c80;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #d67b8f;
+  --bg-gradient: linear-gradient(to right, #d67b8f, #8a4a5a);
+  --bg-switch-checked: #d67b8f;
+  --bg-switch-unchecked: #f2d5da;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #d67b8f, #8a4a5a);
+}
+
+/* 🎨 Pastel Blue - Clean & Professional */
+/* [data-theme="Pastel Blue"] {
+  --popover: #fdfdfd;
+  --popover-foreground: #1e2a3a;
+  --primary: #5b82aa;
+  --primary-foreground: #ffffff;
+  --secondary: #b6cde4;
+  --secondary-foreground: #1e2a3a;
+  --accent: #4c7b9d;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #5b82aa;
+  --bg-gradient: linear-gradient(to right, #5b82aa, #2c506c);
+  --bg-switch-checked: #5b82aa;
+  --bg-switch-unchecked: #d3e2f0;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #5b82aa, #2c506c);
+} */
+
+/* 🎨 Pastel Green - Modern & Subdued */
+/* [data-theme="Pastel Green"] {
+  --popover: #fcfcfb;
+  --popover-foreground: #2a3d2a;
+  --primary: #6d9f71;
+  --primary-foreground: #ffffff;
+  --secondary: #bed7c0;
+  --secondary-foreground: #2a3d2a;
+  --accent: #578b5c;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #6d9f71;
+  --bg-gradient: linear-gradient(to right, #6d9f71, #3d5d42);
+  --bg-switch-checked: #6d9f71;
+  --bg-switch-unchecked: #d1e5d4;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #6d9f71, #3d5d42);
+} */
+
+/* 🎨 Pastel Yellow - Neutral & Classy */
+/* [data-theme="Pastel Yellow"] {
+  --popover: #fcfcfb;
+  --popover-foreground: #3e3520;
+  --primary: #c8a15b;
+  --primary-foreground: #ffffff;
+  --secondary: #e1cda6;
+  --secondary-foreground: #3e3520;
+  --accent: #b28c47;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #c8a15b;
+  --bg-gradient: linear-gradient(to right, #c8a15b, #8a6d3a);
+  --bg-switch-checked: #c8a15b;
+  --bg-switch-unchecked: #ece1c8;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #c8a15b, #8a6d3a);
+} */
+
+/* 🎨 Pastel Orange - Warm & Professional */
+/* [data-theme="Pastel Orange"] {
+  --popover: #fcfbfa;
+  --popover-foreground: #3e2f1d;
+  --primary: #cc7b4b;
+  --primary-foreground: #ffffff;
+  --secondary: #e5b68a;
+  --secondary-foreground: #3e2f1d;
+  --accent: #a6673a;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #cc7b4b;
+  --bg-gradient: linear-gradient(to right, #cc7b4b, #864c2a);
+  --bg-switch-checked: #cc7b4b;
+  --bg-switch-unchecked: #f0d2b5;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #cc7b4b, #864c2a);
+} */
+
+/* 🎨 Pastel Purple - Minimal & Elegant */
+/* [data-theme="Pastel Purple"] {
+  --popover: #fbfaff;
+  --popover-foreground: #3a2c4a;
+  --primary: #8d6aad;
+  --primary-foreground: #ffffff;
+  --secondary: #c0a3d6;
+  --secondary-foreground: #3a2c4a;
+  --accent: #734f93;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #8d6aad;
+  --bg-gradient: linear-gradient(to right, #8d6aad, #5e3d75);
+  --bg-switch-checked: #8d6aad;
+  --bg-switch-unchecked: #d8c4e5;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #8d6aad, #5e3d75);
+} */
+
+/* 🎨 Ocean Breeze - Cool & Refreshing */
+[data-theme="Ocean Breeze"] {
+  --popover: #f4f8fb;
+  --popover-foreground: #1c2e3a;
+  --primary: #5b9aa0;
+  --primary-foreground: #ffffff;
+  --secondary: #87bdd8;
+  --secondary-foreground: #1c2e3a;
+  --accent: #8d9db6;
+  --accent-foreground: #ffffff;
+  --destructive: #c83349;
+  --destructive-foreground: #ffffff;
+  --ring: #5b9aa0;
+  --bg-gradient: linear-gradient(to right, #5b9aa0, #87bdd8);
+  --bg-switch-checked: #5b9aa0;
+  --bg-switch-unchecked: #cfe8f1;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #5b9aa0, #1c5a64);
+}
+
+/* 🎨 Lavender Mist - Soft & Elegant */
+[data-theme="Lavender Mist"] {
+  --popover: #f6f4fa;
+  --popover-foreground: #3e2b4a;
+  --primary: #d6d4e0;
+  --primary-foreground: #2e2e2e;
+  --secondary: #b8a9c9;
+  --secondary-foreground: #3e2b4a;
+  --accent: #622569;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #622569;
+  --bg-gradient: linear-gradient(to right, #d6d4e0, #b8a9c9);
+  --bg-switch-checked: #622569;
+  --bg-switch-unchecked: #e2d7ec;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #d6d4e0, #622569);
+}
+
+/* 🎨 Royal Plum - Deep & Bold */
+[data-theme="Royal Plum"] {
+  --popover: #f3eef7;
+  --popover-foreground: #2e1e3a;
+  --primary: #622569;
+  --primary-foreground: #ffffff;
+  --secondary: #b8a9c9;
+  --secondary-foreground: #2e1e3a;
+  --accent: #d6d4e0;
+  --accent-foreground: #1c1a2a;
+  --destructive: #99284b;
+  --destructive-foreground: #ffffff;
+  --ring: #622569;
+  --bg-gradient: linear-gradient(to right, #622569, #b8a9c9);
+  --bg-switch-checked: #622569;
+  --bg-switch-unchecked: #dccbe7;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #622569, #3a1a3f);
+}
+
+/* 🎨 Blush Petal - Soft & Feminine */
+[data-theme="Blush Petal"] {
+  --popover: #fcf0f4;
+  --popover-foreground: #4e1a2a;
+  --primary: #f9d5e5;
+  --primary-foreground: #622569;
+  --secondary: #eeac99;
+  --secondary-foreground: #4e1a2a;
+  --accent: #e06377;
+  --accent-foreground: #ffffff;
+  --destructive: #c83349;
+  --destructive-foreground: #ffffff;
+  --ring: #e06377;
+  --bg-gradient: linear-gradient(to right, #f9d5e5, #eeac99);
+  --bg-switch-checked: #e06377;
+  --bg-switch-unchecked: #fce4ea;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #f9d5e5, #e06377);
+}
+
+/* 🎨 Golden Sand - Warm & Earthy */
+[data-theme="Golden Sand"] {
+  --popover: #faf2e7;
+  --popover-foreground: #4a3320;
+  --primary: #d9ad7c;
+  --primary-foreground: #4a3320;
+  --secondary: #a2836e;
+  --secondary-foreground: #3a2518;
+  --accent: #674d3c;
+  --accent-foreground: #ffffff;
+  --destructive: #b04d2e;
+  --destructive-foreground: #ffffff;
+  --ring: #d9ad7c;
+  --bg-gradient: linear-gradient(to right, #d9ad7c, #a2836e);
+  --bg-switch-checked: #a2836e;
+  --bg-switch-unchecked: #e8d5bf;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #d9ad7c, #6e4c30);
+}
+
+/* 🎨 Stormy Night - Dark & Sophisticated */
+[data-theme="Stormy Night"] {
+  --popover: #e1e6ef;
+  --popover-foreground: #2e2e3a;
+  --primary: #667292;
+  --primary-foreground: #ffffff;
+  --secondary: #8d9db6;
+  --secondary-foreground: #2e2e3a;
+  --accent: #bccad6;
+  --accent-foreground: #1c1c2a;
+  --destructive: #991c3a;
+  --destructive-foreground: #ffffff;
+  --ring: #667292;
+  --bg-gradient: linear-gradient(to right, #667292, #2e3b5a);
+  --bg-switch-checked: #667292;
+  --bg-switch-unchecked: #b0bfd6;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #667292, #1a233a);
+}
+
+/* 🎨 Electric Rose - Bold & Vibrant */
+[data-theme="Electric Rose"] {
+  --popover: #fce4ea;
+  --popover-foreground: #8a1a2e;
+  --primary: #E50046;
+  --primary-foreground: #ffffff;
+  --secondary: #c83349;
+  --secondary-foreground: #ffffff;
+  --accent: #e06377;
+  --accent-foreground: #ffffff;
+  --destructive: #991c3a;
+  --destructive-foreground: #ffffff;
+  --ring: #E50046;
+  --bg-gradient: linear-gradient(to right, #E50046, #c83349);
+  --bg-switch-checked: #E50046;
+  --bg-switch-unchecked: #f7d0d6;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #E50046, #8a1a2e);
+}
+
+/* 🎨 Forest Depth - Natural & Earthy */
+[data-theme="Forest Depth"] {
+  --popover: #e6f4ea;
+  --popover-foreground: #102820;
+  --primary: #0D4715;
+  --primary-foreground: #ffffff;
+  --secondary: #5b9aa0;
+  --secondary-foreground: #102820;
+  --accent: #4caf50;
+  --accent-foreground: #ffffff;
+  --destructive: #99284b;
+  --destructive-foreground: #ffffff;
+  --ring: #0D4715;
+  --bg-gradient: linear-gradient(to right, #0D4715, #2a6b3a);
+  --bg-switch-checked: #0D4715;
+  --bg-switch-unchecked: #cfe8d5;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #0D4715, #194a28);
+}
+
+/* 🎨 Sunburst Gold - Bright & Energetic */
+[data-theme="Sunburst Gold"] {
+  --popover: #fff9e5;
+  --popover-foreground: #5a3a0e;
+  --primary: #FFD65A;
+  --primary-foreground: #5a3a0e;
+  --secondary: #d9ad7c;
+  --secondary-foreground: #5a3a0e;
+  --accent: #ffb200;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #FFD65A;
+  --bg-gradient: linear-gradient(to right, #FFD65A, #ffb200);
+  --bg-switch-checked: #FFD65A;
+  --bg-switch-unchecked: #f9e0b2;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #FFD65A, #d98a00);
+}
+
+/* 🎨 Amethyst Haze - Soft & Elegant */
+[data-theme="Amethyst Haze"] {
+  --popover: #f6f2fa;
+  --popover-foreground: #2e2e3a;
+  --primary: #b8a9c9;
+  --primary-foreground: #ffffff;
+  --secondary: #d6d4e0;
+  --secondary-foreground: #2e2e3a;
+  --accent: #622569;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #622569;
+  --bg-gradient: linear-gradient(to right, #b8a9c9, #6a4a87);
+  --bg-switch-checked: #6a4a87;
+  --bg-switch-unchecked: #e2d7ec;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #b8a9c9, #4a2e68);
+}
+
+/* 🎨 Peach Blossom - Warm & Delicate */
+[data-theme="Peach Blossom"] {
+  --popover: #fdf0f0;
+  --popover-foreground: #652b1e;
+  --primary: #eeac99;
+  --primary-foreground: #ffffff;
+  --secondary: #f9d5e5;
+  --secondary-foreground: #652b1e;
+  --accent: #e06377;
+  --accent-foreground: #ffffff;
+  --destructive: #c83349;
+  --destructive-foreground: #ffffff;
+  --ring: #e06377;
+  --bg-gradient: linear-gradient(to right, #eeac99, #d6795b);
+  --bg-switch-checked: #eeac99;
+  --bg-switch-unchecked: #f8d1c7;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #eeac99, #b35a3f);
+}
+
+/* 🎨 Rosewood - Bold & Sophisticated */
+[data-theme="Rosewood"] {
+  --popover: #f9e6e6;
+  --popover-foreground: #73262d;
+  --primary: #e06377;
+  --primary-foreground: #ffffff;
+  --secondary: #f9d5e5;
+  --secondary-foreground: #652b1e;
+  --accent: #c83349;
+  --accent-foreground: #ffffff;
+  --destructive: #991c3a;
+  --destructive-foreground: #ffffff;
+  --ring: #e06377;
+  --bg-gradient: linear-gradient(to right, #e06377, #a53844);
+  --bg-switch-checked: #e06377;
+  --bg-switch-unchecked: #f2b8c2;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #e06377, #73262d);
+}
+
+/* 🎨 Crimson Velvet - Rich & Vibrant */
+[data-theme="Crimson Velvet"] {
+  --popover: #f8e5e7;
+  --popover-foreground: #621a22;
+  --primary: #c83349;
+  --primary-foreground: #ffffff;
+  --secondary: #e06377;
+  --secondary-foreground: #651e2b;
+  --accent: #8b2633;
+  --accent-foreground: #ffffff;
+  --destructive: #991c3a;
+  --destructive-foreground: #ffffff;
+  --ring: #c83349;
+  --bg-gradient: linear-gradient(to right, #c83349, #8b2633);
+  --bg-switch-checked: #c83349;
+  --bg-switch-unchecked: #e8b0b8;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #c83349, #621a22);
+}
+
+/* 🎨 Ivory Glow - Soft & Neutral */
+[data-theme="Ivory Glow"] {
+  --popover: #fffaf2;
+  --popover-foreground: #5a3a1e;
+  --primary: #fff2df;
+  --primary-foreground: #3a2e1e;
+  --secondary: #d9ad7c;
+  --secondary-foreground: #5a3a1e;
+  --accent: #c98b5a;
+  --accent-foreground: #ffffff;
+  --destructive: #b04d2e;
+  --destructive-foreground: #ffffff;
+  --ring: #c98b5a;
+  --bg-gradient: linear-gradient(to right, #fff2df, #d9ad7c);
+  --bg-switch-checked: #d9ad7c;
+  --bg-switch-unchecked: #f2dfc7;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #fff2df, #b58a5a);
+}
+
+/* 🎨 Antique Bronze - Warm & Earthy */
+[data-theme="Antique Bronze"] {
+  --popover: #f6ede4;
+  --popover-foreground: #5a3a1e;
+  --primary: #a2836e;
+  --primary-foreground: #ffffff;
+  --secondary: #d9ad7c;
+  --secondary-foreground: #5a3a1e;
+  --accent: #7d5c3c;
+  --accent-foreground: #ffffff;
+  --destructive: #b04d2e;
+  --destructive-foreground: #ffffff;
+  --ring: #a2836e;
+  --bg-gradient: linear-gradient(to right, #a2836e, #5d3c24);
+  --bg-switch-checked: #a2836e;
+  --bg-switch-unchecked: #d4b8a0;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #a2836e, #402818);
+}
+
+/* 🎨 Espresso Wood - Deep & Rich */
+[data-theme="Espresso Wood"] {
+  --popover: #f0e8e2;
+  --popover-foreground: #2a1e12;
+  --primary: #674d3c;
+  --primary-foreground: #ffffff;
+  --secondary: #a2836e;
+  --secondary-foreground: #2a1e12;
+  --accent: #503926;
+  --accent-foreground: #ffffff;
+  --destructive: #99284b;
+  --destructive-foreground: #ffffff;
+  --ring: #674d3c;
+  --bg-gradient: linear-gradient(to right, #674d3c, #402818);
+  --bg-switch-checked: #674d3c;
+  --bg-switch-unchecked: #c0a08a;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #674d3c, #26150c);
+}
+
+/* 🎨 Cloudy Sky - Cool & Minimal */
+[data-theme="Cloudy Sky"] {
+  --popover: #e6edf5;
+  --popover-foreground: #2a3a4a;
+  --primary: #bccad6;
+  --primary-foreground: #2a3a4a;
+  --secondary: #8d9db6;
+  --secondary-foreground: #2e3a4e;
+  --accent: #5b7a92;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #5b7a92;
+  --bg-gradient: linear-gradient(to right, #bccad6, #6e8ca8);
+  --bg-switch-checked: #5b7a92;
+  --bg-switch-unchecked: #cdd8e3;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #bccad6, #4e6a82);
+}
+
+/* 🎨 Slate Blue - Muted & Professional */
+[data-theme="Slate Blue"] {
+  --popover: #e8ecf2;
+  --popover-foreground: #1e2e42;
+  --primary: #8d9db6;
+  --primary-foreground: #ffffff;
+  --secondary: #667292;
+  --secondary-foreground: #1e2e42;
+  --accent: #4e6a82;
+  --accent-foreground: #ffffff;
+  --destructive: #b04d2e;
+  --destructive-foreground: #ffffff;
+  --ring: #8d9db6;
+  --bg-gradient: linear-gradient(to right, #8d9db6, #526480);
+  --bg-switch-checked: #8d9db6;
+  --bg-switch-unchecked: #b8c4d1;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #8d9db6, #354b66);
+}
+
+/* 🎨 Crystal Lake - Refreshing & Light */
+[data-theme="Crystal Lake"] {
+  --popover: #e3f2f8;
+  --popover-foreground: #103a4a;
+  --primary: #87bdd8;
+  --primary-foreground: #1e2e42;
+  --secondary: #5b9aa0;
+  --secondary-foreground: #103a4a;
+  --accent: #3a7682;
+  --accent-foreground: #ffffff;
+  --destructive: #cc5a5a;
+  --destructive-foreground: #ffffff;
+  --ring: #87bdd8;
+  --bg-gradient: linear-gradient(to right, #87bdd8, #3a7682);
+  --bg-switch-checked: #87bdd8;
+  --bg-switch-unchecked: #bfd8e3;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #87bdd8, #205a6a);
+}
+
+/* 🎨 Olive Meadow - Earthy & Vibrant */
+[data-theme="Olive Meadow"] {
+  --primary: #809D3C;
+  --primary-foreground: #ffffff;
+  --secondary: #B5CFB7;
+  --secondary-foreground: #1F2E1B;
+  --accent: #627634;
+  --accent-foreground: #ffffff;
+  --destructive: #C84732;
+  --destructive-foreground: #ffffff;
+  --ring: #809D3C;
+  --bg-gradient: linear-gradient(to right, #809D3C, #627634);
+  --bg-switch-checked: #809D3C;
+  --bg-switch-unchecked: #D1E2B7;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #809D3C, #4E6628);
+}
+
+/* 🎨 Midnight Blue - Bold & Sleek */
+[data-theme="Midnight Blue"] {
+  --primary: #000957;
+  --primary-foreground: #ffffff;
+  --secondary: #3B1C32;
+  --secondary-foreground: #EDEDED;
+  --accent: #151E4C;
+  --accent-foreground: #ffffff;
+  --destructive: #D63447;
+  --destructive-foreground: #ffffff;
+  --ring: #000957;
+  --bg-gradient: linear-gradient(to right, #000957, #151E4C);
+  --bg-switch-checked: #000957;
+  --bg-switch-unchecked: #B5CFB7;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #000957, #2A3773);
+}
+
+/* 🎨 Aqua Breeze - Fresh & Clean */
+[data-theme="Aqua Breeze"] {
+  --primary: #7BD3EA;
+  --primary-foreground: #0A1A2A;
+  --secondary: #B5CFB7;
+  --secondary-foreground: #1C2B2E;
+  --accent: #4FA8D3;
+  --accent-foreground: #ffffff;
+  --destructive: #D63447;
+  --destructive-foreground: #ffffff;
+  --ring: #7BD3EA;
+  --bg-gradient: linear-gradient(to right, #7BD3EA, #4FA8D3);
+  --bg-switch-checked: #7BD3EA;
+  --bg-switch-unchecked: #E0F5FA;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #7BD3EA, #3B82B3);
+}
+
+/* 🎨 Plum Wine - Dark & Elegant */
+[data-theme="Plum Wine"] {
+  --primary: #3B1C32;
+  --primary-foreground: #ffffff;
+  --secondary: #7BD3EA;
+  --secondary-foreground: #1C1A24;
+  --accent: #5E314A;
+  --accent-foreground: #ffffff;
+  --destructive: #C84732;
+  --destructive-foreground: #ffffff;
+  --ring: #3B1C32;
+  --bg-gradient: linear-gradient(to right, #3B1C32, #5E314A);
+  --bg-switch-checked: #3B1C32;
+  --bg-switch-unchecked: #E2B7D1;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #3B1C32, #621C49);
+}
+
+/* 🎨 Rustic Bronze - Warm & Earthy */
+[data-theme="Rustic Bronze"] {
+  --primary: #B17457;
+  --primary-foreground: #ffffff;
+  --secondary: #E3C3A1;
+  --secondary-foreground: #3A2B1B;
+  --accent: #875C42;
+  --accent-foreground: #ffffff;
+  --destructive: #C84732;
+  --destructive-foreground: #ffffff;
+  --ring: #B17457;
+  --bg-gradient: linear-gradient(to right, #B17457, #875C42);
+  --bg-switch-checked: #B17457;
+  --bg-switch-unchecked: #F2DBC5;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #B17457, #6E4C30);
+}
+
+/* 🎨 Mint Frost - Light & Modern */
+[data-theme="Mint Frost"] {
+  --primary: #B5CFB7;
+  --primary-foreground: #2C3E2C;
+  --secondary: #7BD3EA;
+  --secondary-foreground: #1A2D2A;
+  --accent: #96B89E;
+  --accent-foreground: #ffffff;
+  --destructive: #C84732;
+  --destructive-foreground: #ffffff;
+  --ring: #B5CFB7;
+  --bg-gradient: linear-gradient(to right, #B5CFB7, #96B89E);
+  --bg-switch-checked: #B5CFB7;
+  --bg-switch-unchecked: #E0F5EA;
+  --bg-switch-round: #ffffff;
+  --gradient-button: linear-gradient(to right, #B5CFB7, #78A78A);
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #a0aec0; /* gray-400 */
+  border-radius: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background-color: #f7fafc; /* gray-100 */
+}
+
+.custom-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: #718096; /* gray-500 */
+}
+.audio-container {
+  position: relative;
+}
+
+.audio-loading {
+  display: none;
+}
+
+audio[data-loading] + .audio-loading {
+  display: flex;
+}
+
+/* For WebKit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* For dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4a5568;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}
+
+/* Hide scrollbar by default */
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Show light scrollbar on hover */
+.hover\:scrollbar-default:hover {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #e2e8f0 transparent; /* Firefox */
+}
+
+.hover\:scrollbar-default:hover::-webkit-scrollbar {
+  display: block; /* Chrome, Safari, Opera */
+  width: 6px;
+  height: 6px;
+}
+
+.hover\:scrollbar-default:hover::-webkit-scrollbar-thumb {
+  background: #e2e8f0; /* Light gray thumb */
+  border-radius: 3px;
+}
+
+.hover\:scrollbar-default:hover::-webkit-scrollbar-track {
+  background: transparent; /* Transparent track */
+}
+
+/* Dark mode support */
+.dark .hover\:scrollbar-default:hover {
+  scrollbar-color: #4a5568 transparent; /* Darker gray for dark mode */
+}
+
+.dark .hover\:scrollbar-default:hover::-webkit-scrollbar-thumb {
+  background: #4a5568; /* Darker gray for dark mode */
+}
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+input[type="date"] {
+  position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 8px; /* Adjust this value to control the spacing */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  /* Make the icon cover the entire input field */
+  position: absolute;
+  top: 20px;
+  left: 100px;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+
+  /* Make the icon transparent so it doesn't block the input text */
+  background: transparent;
+  color: transparent;
+  cursor: pointer; /* Ensures the cursor changes to a pointer, indicating it's clickable */
+}
+
+/* This is needed to ensure text is visible over the transparent icon */
+input[type="date"] {
+  position: relative;
+  /* Add padding to the right to make space for the visible icon if you want one */
+  padding-right: 2rem; 
+}
+
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+.tooltip-content {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #1f2937;
+  max-width: 200px;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.dark .tooltip-content {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+.tooltip-content p {
+  margin: 0;
+}
+
+
+/* calender icon */
+
